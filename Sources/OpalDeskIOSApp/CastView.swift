@@ -261,7 +261,7 @@ struct CastView: View {
     private var settingsSheet: some View {
         NavigationStack {
             List {
-                Section("音频") {
+                Section {
                     Toggle("远端声音", isOn: Binding(
                         get: { !controller.isAudioMuted },
                         set: { controller.setAudioMuted(!$0) }
@@ -271,12 +271,16 @@ struct CastView: View {
                         Spacer()
                         Text(audioSummary).foregroundStyle(.secondary)
                     }
+                } header: {
+                    Text("音频")
                 } footer: {
                     Text("音频走主机 AAC-LC / PCM-16 流，由 AVAudioEngine 低延迟解码；静音时会同时通知 Android 端停止采集以节省带宽。")
                 }
 
-                Section("外接键盘") {
+                Section {
                     Toggle("⌘ 映射为 Ctrl", isOn: $mapCommandToCtrl)
+                } header: {
+                    Text("外接键盘")
                 } footer: {
                     Text("开启后 ⌘C/⌘V/⌘A/⌘Z 等常用快捷键自动转成 Android Ctrl 组合键；关闭后 ⌘ 发送为 Meta 键。支持左右 Shift/Ctrl/Alt/⌘ 区分与长按连发。")
                 }
