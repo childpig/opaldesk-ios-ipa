@@ -86,6 +86,7 @@ struct TouchSurfaceView: UIViewRepresentable {
     let remoteWidth: Int
     let remoteHeight: Int
     @Binding var cursorPosition: CGPoint
+    var onInteraction: (() -> Void)?
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
@@ -99,7 +100,10 @@ struct TouchSurfaceView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> TouchInputUIView {
         let view = TouchInputUIView(frame: .zero)
-        view.onTouchesBegan = context.coordinator.began
+        view.onTouchesBegan = { touches in
+            onInteraction?()
+            context.coordinator.began(touches)
+        }
         view.onTouchesMoved = context.coordinator.moved
         view.onTouchesEnded = context.coordinator.ended
         view.onTouchesCancelled = context.coordinator.cancelled
