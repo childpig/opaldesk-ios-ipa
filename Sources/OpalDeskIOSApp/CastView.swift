@@ -72,8 +72,14 @@ struct CastView: View {
                     }
                 }
                 .animation(.easeInOut(duration: 0.18), value: showToolbar)
+
+                if !showToolbar {
+                    immersiveExitBar
+                        .transition(.opacity)
+                }
             }
         }
+        .animation(.easeInOut(duration: 0.18), value: showToolbar)
         .statusBarHidden(!showToolbar)
         .sheet(isPresented: $showTextInput) {
             textInputSheet
@@ -101,6 +107,46 @@ struct CastView: View {
             .position(x: x, y: y)
     }
 
+    /// 沉浸（隐藏工具栏）模式下的常驻逃生入口，避免进入全屏后找不到返回方式。
+    private var immersiveExitBar: some View {
+        HStack {
+            Spacer()
+            HStack(spacing: 6) {
+                Button {
+                    withAnimation { showToolbar = true }
+                } label: {
+                    Label("退出全屏", systemImage: "eye")
+                        .font(.caption.weight(.medium))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("显示工具栏并退出全屏")
+
+                Divider()
+                    .frame(height: 16)
+
+                Button {
+                    onDisconnect()
+                } label: {
+                    Image(systemName: "xmark.circle")
+                        .font(.system(size: 15))
+                        .frame(width: 34, height: 32)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("断开连接")
+            }
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay(
+                Capsule().stroke(Color.white.opacity(0.2), lineWidth: 0.5)
+            )
+            .allowsHitTesting(true)
+            .padding(.trailing, 14)
+        }
+        .padding(.top, 14)
+        .allowsHitTesting(false)
+    }
+
     private var topBar: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
@@ -120,6 +166,7 @@ struct CastView: View {
             } label: {
                 Image(systemName: "eye.slash")
             }
+            .accessibilityLabel("隐藏工具栏，进入全屏")
             Button(role: .destructive) {
                 onDisconnect()
             } label: {
@@ -166,6 +213,7 @@ struct CastView: View {
                         .frame(width: 38, height: 36)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityLabel("隐藏工具栏，进入全屏")
             }
         }
         .padding(.horizontal, 12)
