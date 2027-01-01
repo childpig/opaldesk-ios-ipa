@@ -7,8 +7,9 @@ struct CastView: View {
     @ObservedObject var controller: CastSessionController
     let onDisconnect: () -> Void
 
-    @State private var controlMode: TouchControlMode = .trackpad
-    @State private var cursorPosition = CGPoint(x: 0.5, y: 0.5)
+    @State private var controlMode: TouchControlMode = .directTouch
+    // 负值表示尚未移动过触控板指针，避免默认在画面正中出现虚拟光标
+    @State private var cursorPosition = CGPoint(x: -1, y: -1)
     @State private var showToolbar = true
     @State private var showTextInput = false
     @State private var showDisplaySettings = false
@@ -64,13 +65,16 @@ struct CastView: View {
                     if showToolbar {
                         topBar
                             .transition(.move(edge: .top))
+                            .allowsHitTesting(true)
                     }
                     Spacer()
                     if showToolbar {
                         bottomBar
                             .transition(.move(edge: .bottom))
+                            .allowsHitTesting(true)
                     }
                 }
+                .allowsHitTesting(false)
                 .animation(.easeInOut(duration: 0.18), value: showToolbar)
 
                 if !showToolbar {
@@ -105,6 +109,7 @@ struct CastView: View {
             .stroke(Color.white.opacity(0.85), lineWidth: 1.5)
             .frame(width: 26, height: 26)
             .position(x: x, y: y)
+            .opacity(cursorPosition.x < 0 || cursorPosition.y < 0 ? 0 : 1)
     }
 
     /// 沉浸（隐藏工具栏）模式下的常驻逃生入口，避免进入全屏后找不到返回方式。
