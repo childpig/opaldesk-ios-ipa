@@ -2,6 +2,13 @@
 import OpalDeskCore
 #endif
 import SwiftUI
+import UIKit
+
+/// 记录最后一次触摸时间，不触发 SwiftUI 重绘，避免拖动时每帧刷新视图树。
+private final class FloatingBarIdleClock {
+    var lastTouch: Date = Date()
+    func touch() { lastTouch = Date() }
+}
 
 struct CastView: View {
     @ObservedObject var controller: CastSessionController
@@ -11,6 +18,10 @@ struct CastView: View {
     // 负值表示尚未移动过触控板指针，避免默认在画面正中出现虚拟光标
     @State private var cursorPosition = CGPoint(x: -1, y: -1)
     @State private var showToolbar = true
+    @State private var barCollapsed = false
+    @State private var barPosition: CGPoint?
+    @State private var barDragOrigin: CGPoint?
+    @State private var idleClock = FloatingBarIdleClock()
     @State private var showTextInput = false
     @State private var showDisplaySettings = false
     @State private var showSettings = false
@@ -75,13 +86,25 @@ struct CastView: View {
                 .animation(.easeInOut(duration: 0.18), value: showToolbar)
 
                 if !showToolbar {
-                    immersiveExitBar
+                    immersiveFloatingBar(size: geo.size, insets: geo.safeAreaInsets)
                         .transition(.opacity)
                 }
             }
         }
         .animation(.easeInOut(duration: 0.18), value: showToolbar)
         .statusBarHidden(!showToolbar)
+        .onReceive(Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()) { now in
+            if !showToolbar && !barCollapsed && now.timeIntervalSince(idleClock.lastTouch) >= 4 {
+                withAnimation(.spring(response: 0.25, dampingFraction: 0.82)) {
+                    barCollapsed = true
+                }
+            }
+        }
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { _ in idleClock.touch() }
+                .onEnded { _ in idleClock.touch() }
+        )
         .sheet(isPresented: $showTextInput) {
             textInputSheet
         }
@@ -109,42 +132,117 @@ struct CastView: View {
             .opacity(cursorPosition.x < 0 || cursorPosition.y < 0 ? 0 : 1)
     }
 
-    /// 沉浸（隐藏工具栏）模式下的常驻逃生入口，避免进入全屏后找不到返回方式。
-    private var immersiveExitBar: some View {
-        HStack {
-            Spacer()
-            HStack(spacing: 6) {
-                Button {
-                    withAnimation { showToolbar = true }
-                } label: {
-                    Label("退出全屏", systemImage: "eye")
-                        .font(.caption.weight(.medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("显示工具栏并退出全屏")
-
-                Divider()
-                    .frame(height: 16)
-
-                Button {
-                    onDisconnect()
-                } label: {
-                    Image(systemName: "xmark.circle")
-                        .font(.system(size: 15))
-                        .frame(width: 34, height: 32)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("断开连接")
+    /// 沉浸（隐藏工具栏）模式下的可拖动悬浮条：纯图标，闲置 4 秒自动缩成小圆点。
+    private func immersiveFloatingBar(size: CGSize, insets: UIEdgeInsets) -> some View {
+        let position = resolvedBarPosition(size: size, insets: insets)
+        return ZStack {
+            if barCollapsed {
+                collapsedBarDot
+            } else {
+                expandedFloatingBar
             }
-            .background(.ultraThinMaterial, in: Capsule())
-            .overlay(
-                Capsule().stroke(Color.white.opacity(0.2), lineWidth: 0.5)
-            )
-            .padding(.trailing, 14)
         }
-        .padding(.top, 14)
+        .position(x: position.x, y: position.y)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 8)
+                .onChanged { value in
+                    if barDragOrigin == nil {
+                        barDragOrigin = position
+                    }
+                    if let start = barDragOrigin {
+                        barPosition = clampedBarPosition(
+                            CGPoint(x: start.x + value.translation.width,
+                                    y: start.y + value.translation.height),
+                            size: size,
+                            insets: insets
+                        )
+                    }
+                    idleClock.touch()
+                }
+                .onEnded { _ in
+                    barDragOrigin = nil
+                    idleClock.touch()
+                }
+        )
+        .animation(.spring(response: 0.25, dampingFraction: 0.82), value: barCollapsed)
+    }
+
+    private var expandedFloatingBar: some View {
+        HStack(spacing: 2) {
+            Button {
+                showToolbar = true
+            } label: {
+                Image(systemName: "eye")
+                    .font(.system(size: 16, weight: .medium))
+                    .frame(width: 38, height: 34)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("显示工具栏")
+
+            Divider()
+                .frame(height: 16)
+
+            Button {
+                onDisconnect()
+            } label: {
+                Image(systemName: "xmark.circle")
+                    .font(.system(size: 16))
+                    .frame(width: 38, height: 34)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("断开连接")
+        }
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay(
+            Capsule().stroke(Color.white.opacity(0.2), lineWidth: 0.5)
+        )
+        .shadow(radius: 3)
+        .contentShape(Capsule())
+    }
+
+    private var collapsedBarDot: some View {
+        Circle()
+            .fill(.ultraThinMaterial)
+            .frame(width: 30, height: 30)
+            .overlay(
+                Circle().stroke(Color.white.opacity(0.25), lineWidth: 0.5)
+            )
+            .overlay(
+                Circle().fill(Color.white.opacity(0.75)).frame(width: 6, height: 6)
+            )
+            .shadow(radius: 3)
+            .contentShape(Circle())
+            .onTapGesture {
+                idleClock.touch()
+                barCollapsed = false
+            }
+            .accessibilityLabel("展开悬浮控制条")
+    }
+
+    private func resolvedBarPosition(size: CGSize, insets: UIEdgeInsets) -> CGPoint {
+        let fallback = CGPoint(x: size.width - 64, y: insets.top + 46)
+        return clampedBarPosition(barPosition ?? fallback, size: size, insets: insets)
+    }
+
+    private func clampedBarPosition(_ point: CGPoint, size: CGSize, insets: UIEdgeInsets) -> CGPoint {
+        let halfWidth: CGFloat = 54
+        let halfHeight: CGFloat = 20
+        let minX = halfWidth + 10
+        let maxX = max(minX, size.width - halfWidth - 10)
+        let minY = insets.top + halfHeight + 10
+        let maxY = max(minY, size.height - insets.bottom - halfHeight - 10)
+        return CGPoint(
+            x: min(max(point.x, minX), maxX),
+            y: min(max(point.y, minY), maxY)
+        )
+    }
+
+    private func enterImmersiveMode() {
+        idleClock.touch()
+        barCollapsed = false
+        withAnimation { showToolbar = false }
     }
 
     private var topBar: some View {
@@ -162,10 +260,10 @@ struct CastView: View {
             }
             Spacer()
             Button {
-                withAnimation { showToolbar.toggle() }
+                enterImmersiveMode()
             } label: {
-                Label("收起", systemImage: "eye.slash")
-                    .font(.caption)
+                Image(systemName: "eye.slash")
+                    .frame(width: 34, height: 32)
             }
             .buttonStyle(.bordered)
             .accessibilityLabel("隐藏工具栏，进入全屏")
@@ -209,7 +307,7 @@ struct CastView: View {
                     }
                 }
                 Button {
-                    withAnimation { showToolbar.toggle() }
+                    enterImmersiveMode()
                 } label: {
                     Image(systemName: "chevron.down")
                         .frame(width: 38, height: 36)
@@ -225,11 +323,9 @@ struct CastView: View {
 
     private func systemButton(_ icon: String, title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 2) {
-                Image(systemName: icon).font(.system(size: 17))
-                Text(title).font(.caption2)
-            }
-            .frame(minWidth: 40, minHeight: 36)
+            Image(systemName: icon)
+                .font(.system(size: 18))
+                .frame(width: 42, height: 38)
         }
         .buttonStyle(.bordered)
         .accessibilityLabel(title)
