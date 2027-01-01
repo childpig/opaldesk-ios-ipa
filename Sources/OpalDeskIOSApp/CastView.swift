@@ -65,16 +65,13 @@ struct CastView: View {
                     if showToolbar {
                         topBar
                             .transition(.move(edge: .top))
-                            .allowsHitTesting(true)
                     }
                     Spacer()
                     if showToolbar {
                         bottomBar
                             .transition(.move(edge: .bottom))
-                            .allowsHitTesting(true)
                     }
                 }
-                .allowsHitTesting(false)
                 .animation(.easeInOut(duration: 0.18), value: showToolbar)
 
                 if !showToolbar {
@@ -145,11 +142,9 @@ struct CastView: View {
             .overlay(
                 Capsule().stroke(Color.white.opacity(0.2), lineWidth: 0.5)
             )
-            .allowsHitTesting(true)
             .padding(.trailing, 14)
         }
         .padding(.top, 14)
-        .allowsHitTesting(false)
     }
 
     private var topBar: some View {
@@ -169,8 +164,10 @@ struct CastView: View {
             Button {
                 withAnimation { showToolbar.toggle() }
             } label: {
-                Image(systemName: "eye.slash")
+                Label("收起", systemImage: "eye.slash")
+                    .font(.caption)
             }
+            .buttonStyle(.bordered)
             .accessibilityLabel("隐藏工具栏，进入全屏")
             Button(role: .destructive) {
                 onDisconnect()
