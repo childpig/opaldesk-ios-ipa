@@ -133,7 +133,7 @@ struct CastView: View {
     }
 
     /// 沉浸（隐藏工具栏）模式下的可拖动悬浮条：纯图标，闲置 4 秒自动缩成小圆点。
-    private func immersiveFloatingBar(size: CGSize, insets: UIEdgeInsets) -> some View {
+    private func immersiveFloatingBar(size: CGSize, insets: EdgeInsets) -> some View {
         let position = resolvedBarPosition(size: size, insets: insets)
         return ZStack {
             if barCollapsed {
@@ -221,12 +221,12 @@ struct CastView: View {
             .accessibilityLabel("展开悬浮控制条")
     }
 
-    private func resolvedBarPosition(size: CGSize, insets: UIEdgeInsets) -> CGPoint {
+    private func resolvedBarPosition(size: CGSize, insets: EdgeInsets) -> CGPoint {
         let fallback = CGPoint(x: size.width - 64, y: insets.top + 46)
         return clampedBarPosition(barPosition ?? fallback, size: size, insets: insets)
     }
 
-    private func clampedBarPosition(_ point: CGPoint, size: CGSize, insets: UIEdgeInsets) -> CGPoint {
+    private func clampedBarPosition(_ point: CGPoint, size: CGSize, insets: EdgeInsets) -> CGPoint {
         let halfWidth: CGFloat = 54
         let halfHeight: CGFloat = 20
         let minX = halfWidth + 10
