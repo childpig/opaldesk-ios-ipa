@@ -58,7 +58,7 @@
 		DADC3707C841FC450ECD0339 /* BinaryCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryCodec.swift; sourceTree = "<group>"; };
 		D754D9203D6A9E6828F289E9 /* OpalCastConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastConstants.swift; sourceTree = "<group>"; };
 		77DC6B5AE9A9A1785B2FC9D4 /* OpalCastFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastFrame.swift; sourceTree = "<group>"; };
-		4A2A9D97A95F4F382F002311 /* OpalCastSession+DesktopEnd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSession+DesktopEnd.swift; sourceTree = "<group>"; };
+		4A2A9D97A95F4F382F002311 /* OpalCastSession+DesktopEnd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OpalCastSession+DesktopEnd.swift"; sourceTree = "<group>"; };
 		992D8248ED3EC72B311B1507 /* OpalCastSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSession.swift; sourceTree = "<group>"; };
 		7E46E57AB754CD8949472682 /* OpalCastSessionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSessionPolicy.swift; sourceTree = "<group>"; };
 		E0EF7EAEE3A21C2863614FF8 /* OpalCastTLSConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastTLSConfiguration.swift; sourceTree = "<group>"; };
@@ -77,7 +77,7 @@
 		EA9D6C68FC6FC8CF65FF7653 /* ReversePairingChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversePairingChallenge.swift; sourceTree = "<group>"; };
 		E505B1CCA169FC2383BC6643 /* AnnexBParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnexBParser.swift; sourceTree = "<group>"; };
 		ADD9EB0F87FAA9CD397F946E /* Av1Obu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Av1Obu.swift; sourceTree = "<group>"; };
-		8CEB7D99F122C93287ADAA0E /* VideoDisplayRenderer+Snapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDisplayRenderer+Snapshots.swift; sourceTree = "<group>"; };
+		8CEB7D99F122C93287ADAA0E /* VideoDisplayRenderer+Snapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VideoDisplayRenderer+Snapshots.swift"; sourceTree = "<group>"; };
 		B05AAEFBDAF1BADF802819F9 /* VideoDisplayRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDisplayRenderer.swift; sourceTree = "<group>"; };
 		B130B86855A0BB4EB235B7DF /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		841B286F224BC94015810AAD /* CastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastView.swift; sourceTree = "<group>"; };
