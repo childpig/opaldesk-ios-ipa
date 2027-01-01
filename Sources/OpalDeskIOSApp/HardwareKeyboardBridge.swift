@@ -62,7 +62,7 @@ final class KeyboardResponderViewController: UIViewController {
         }
     }
 
-    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent) {
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         guard isForwardingEnabled else {
             super.pressesBegan(presses, with: event)
             return
@@ -87,7 +87,8 @@ final class KeyboardResponderViewController: UIViewController {
             ) else {
                 // Unmapped physical key (e.g. CJK IME or layout-specific symbol):
                 // fall back to the INPUT_TEXT clipboard channel.
-                if let characters = uiKey.characters, !characters.isEmpty {
+                let characters = uiKey.characters
+                if !characters.isEmpty {
                     onUnmappedText?(characters)
                 }
                 continue
@@ -100,15 +101,15 @@ final class KeyboardResponderViewController: UIViewController {
         }
     }
 
-    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent) {
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         handleRelease(presses, with: event)
     }
 
-    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent) {
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         handleRelease(presses, with: event)
     }
 
-    private func handleRelease(_ presses: Set<UIPress>, with event: UIPressesEvent) {
+    private func handleRelease(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         guard isForwardingEnabled else {
             super.pressesEnded(presses, with: event)
             return

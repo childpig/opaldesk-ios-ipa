@@ -98,7 +98,7 @@ public final class VideoDisplayRenderer: @unchecked Sendable {
     public init() {
         let layer = AVSampleBufferDisplayLayer()
         layer.videoGravity = .resizeAspect
-        layer.backgroundColor = CGColor.black
+        layer.backgroundColor = CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [0, 0, 0, 1])
         self.displayLayer = layer
         self.sampleRenderer = layer.sampleBufferRenderer
     }

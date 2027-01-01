@@ -36,7 +36,8 @@ func aspectFittedRect(in viewSize: CGSize, videoWidth: Int, videoHeight: Int) ->
     )
 }
 
-private final class TouchInputUIView: UIView {
+@MainActor
+final class TouchInputUIView: UIView {
     var onTouchesBegan: ((Set<UITouch>) -> Void)?
     var onTouchesMoved: ((Set<UITouch>) -> Void)?
     var onTouchesEnded: ((Set<UITouch>) -> Void)?
@@ -53,19 +54,19 @@ private final class TouchInputUIView: UIView {
         fatalError("init(coder:) is not supported")
     }
 
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         onTouchesBegan?(touches)
     }
 
-    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         onTouchesMoved?(touches)
     }
 
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         onTouchesEnded?(touches)
     }
 
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         onTouchesCancelled?(touches)
     }
 }
@@ -105,6 +106,7 @@ struct TouchSurfaceView: UIViewRepresentable {
         }
     }
 
+    @MainActor
     final class Coordinator {
         var mode: TouchControlMode
         var remoteWidth: Int

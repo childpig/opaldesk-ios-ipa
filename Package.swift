@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "OpalDeskIOS",
     platforms: [
-        .iOS(.v16)
+        .iOS(.v17)
     ],
     products: [
         // xtool requires exactly one library product representing the main app.
