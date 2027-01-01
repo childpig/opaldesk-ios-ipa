@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(OpalDeskCore)
 import OpalDeskCore
+#endif
 import SwiftUI
 import UIKit
 

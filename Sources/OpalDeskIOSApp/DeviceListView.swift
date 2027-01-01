@@ -1,4 +1,6 @@
+#if canImport(OpalDeskCore)
 import OpalDeskCore
+#endif
 import SwiftUI
 
 struct DeviceListView: View {
