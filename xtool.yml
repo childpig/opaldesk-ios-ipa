@@ -1,0 +1,4 @@
+version: 1
+bundleID: io.github.lengsukq.opaldesk.ios
+product: OpalDeskIOSApp
+infoPath: xtool-Info.plist

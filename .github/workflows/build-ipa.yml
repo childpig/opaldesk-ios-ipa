@@ -1,0 +1,39 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned iOS .app
+        run: |
+          xcodebuild \
+            -project OpalDeskIOS.xcodeproj \
+            -scheme OpalDeskIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath .build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_ENTITLEMENTS= \
+            DEVELOPMENT_TEAM= \
+            build
+
+      - name: Package as .ipa
+        run: |
+          mkdir -p Payload
+          cp -R .build/Build/Products/Release-iphoneos/OpalDeskIOS.app Payload/
+          zip -qry OpalDeskIOS-unsigned.ipa Payload
+          ls -lh OpalDeskIOS-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpalDeskIOS-unsigned-ipa
+          path: OpalDeskIOS-unsigned.ipa
+          retention-days: 14

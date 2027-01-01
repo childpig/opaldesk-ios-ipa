@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		/* Begin PBXBuildFile section */
+		437708DA0441E07140D88CDD /* CoreCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD5037AC41C37983B42B8A1 /* CoreCompat.swift */; };
+		9052543A4CB239D8E354E85B /* BonjourBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAC7571CC1CF53EB2482A83 /* BonjourBrowser.swift */; };
+		3953D321A5D266A8E8E2EFCE /* TrustStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB98F3CACD2ACF07AF5FB25 /* TrustStore.swift */; };
+		3A7056FFFF2AF4CA207350CC /* OpalDeskLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B794BC65DE757A4FCE4D9C75 /* OpalDeskLog.swift */; };
+		D0624965F26619DFE85CDEC4 /* OpalLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3893B5A92F5299934471CB70 /* OpalLogStore.swift */; };
+		13F8930A4B8BA8FA79A1B981 /* BinaryCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = DADC3707C841FC450ECD0339 /* BinaryCodec.swift */; };
+		7D5397A6DFF0E3E66E2CEE12 /* OpalCastConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D754D9203D6A9E6828F289E9 /* OpalCastConstants.swift */; };
+		7D1698A6B48A3456404D978E /* OpalCastFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DC6B5AE9A9A1785B2FC9D4 /* OpalCastFrame.swift */; };
+		99ADDE679842A10651EC3F66 /* OpalCastSession+DesktopEnd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A2A9D97A95F4F382F002311 /* OpalCastSession+DesktopEnd.swift */; };
+		80C2BE67AEBC094458B6A9B1 /* OpalCastSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992D8248ED3EC72B311B1507 /* OpalCastSession.swift */; };
+		0173E7E0CC40F96DD2463451 /* OpalCastSessionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E46E57AB754CD8949472682 /* OpalCastSessionPolicy.swift */; };
+		E7B76E97E3CE8961BE7CB473 /* OpalCastTLSConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0EF7EAEE3A21C2863614FF8 /* OpalCastTLSConfiguration.swift */; };
+		5536ECCC101F9DB716B872E6 /* OpalCastUdpMediaReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EA590597DE8524BA951DF7 /* OpalCastUdpMediaReceiver.swift */; };
+		4FB8DF6586323576CB82E221 /* OpalUdpVideoGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AE1B254B0A5CD8BD7C0892 /* OpalUdpVideoGate.swift */; };
+		843E1B0CFC65D519F151BB57 /* CameraPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C6C98B3E0EA0A91D3ADCC3 /* CameraPayloads.swift */; };
+		B5E6F0DD915E260DB4374C85 /* CompanionPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E6D816568BD5B44F90FF2E /* CompanionPayloads.swift */; };
+		1A25178ED6D7F75C40A25A39 /* FileAndApkPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47236DC5099E248138402F2E /* FileAndApkPayloads.swift */; };
+		65579DA9A6B8762E440F5BB6 /* InputAndTransferPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD65D0DCE7BA472FAA52E40 /* InputAndTransferPayloads.swift */; };
+		C15E53D3457DE0B9031F2405 /* MediaPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42374CD3FB414EC3633CF4FD /* MediaPayloads.swift */; };
+		28398CF8746A54A07BBCBD4D /* MicPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7AD71EA8176EBAB9213F20 /* MicPayloads.swift */; };
+		1820D3DA3EB4825C7AE771FF /* NotificationAndMediaPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67A1D7937880CA12A0C47E5 /* NotificationAndMediaPayloads.swift */; };
+		295FF7743061F6636A9E97C7 /* SessionPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 420549C17B2A0AAED4849A3B /* SessionPayloads.swift */; };
+		4B1DCC5E2683428522408ECC /* WindowPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE5F2B2A9CFBE331F346140E /* WindowPayloads.swift */; };
+		20FE7AD381F1FBE0F6BB22C0 /* ReedSolomonFec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A2BC4DA1DD26F290A6AC26F /* ReedSolomonFec.swift */; };
+		3F9F99E890AFB3EF8C671A96 /* ReversePairingChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9D6C68FC6FC8CF65FF7653 /* ReversePairingChallenge.swift */; };
+		2633730500645AAF4D8A9974 /* AnnexBParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E505B1CCA169FC2383BC6643 /* AnnexBParser.swift */; };
+		4ECEE7D9FC7832BC692E31C3 /* Av1Obu.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD9EB0F87FAA9CD397F946E /* Av1Obu.swift */; };
+		1D27573F9B56C9237411CDD0 /* VideoDisplayRenderer+Snapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEB7D99F122C93287ADAA0E /* VideoDisplayRenderer+Snapshots.swift */; };
+		69A612BFA3E5159A283D19D4 /* VideoDisplayRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05AAEFBDAF1BADF802819F9 /* VideoDisplayRenderer.swift */; };
+		055369C71CD90990A05F0E95 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B130B86855A0BB4EB235B7DF /* AppState.swift */; };
+		60CF2D09C00460BE0BB75515 /* CastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841B286F224BC94015810AAD /* CastView.swift */; };
+		BA0FC0EEE7C668B679490ECA /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8012D604E67516CA57378814 /* DeviceListView.swift */; };
+		DCDD1927A82CEC371DA134DF /* OpalDeskIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB677DF519087E15E182A445 /* OpalDeskIOSApp.swift */; };
+		0C14AE070FE642483B365FF0 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A199C31C9BDF69F325E4C230 /* SessionController.swift */; };
+		9CB7280F0B6AA6506283AD3B /* TouchSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35A962CCBCCB94F9B3005DC1 /* TouchSurfaceView.swift */; };
+		4E9F7763ADFC8F07B03D4A62 /* VideoHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D080AA45C774ECFF6142B3 /* VideoHostView.swift */; };
+		F6E023C96E9240AFA9E84291 /* AudioOutputRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F8D7A1E158577E604F78FB3 /* AudioOutputRoute.swift */; };
+		C97526C82A13FE7FA3FD9072 /* AudioPlaybackDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452D5F71163DA09BC2A296B8 /* AudioPlaybackDiagnostics.swift */; };
+		08BAE6CA0D8EA660904EC573 /* AudioSpecificConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736CC5490F4EBA9446065E46 /* AudioSpecificConfig.swift */; };
+		C9AAD6B4586CC9317C16E5E6 /* AudioStreamPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BD916EAB66B52DC8D61B58 /* AudioStreamPlayer.swift */; };
+		DF12EAC44D6CABC5827D0785 /* HIDKeyMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F6D173C628E609A23A3E02 /* HIDKeyMapper.swift */; };
+		628E869F7D833E2CE364A6B0 /* HardwareKeyboardBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2A0C330FA03570B2A95F6C /* HardwareKeyboardBridge.swift */; };
+		/* End PBXBuildFile section */
+		/* Begin PBXFileReference section */
+		9FD5037AC41C37983B42B8A1 /* CoreCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreCompat.swift; sourceTree = "<group>"; };
+		EEAC7571CC1CF53EB2482A83 /* BonjourBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourBrowser.swift; sourceTree = "<group>"; };
+		0EB98F3CACD2ACF07AF5FB25 /* TrustStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustStore.swift; sourceTree = "<group>"; };
+		B794BC65DE757A4FCE4D9C75 /* OpalDeskLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalDeskLog.swift; sourceTree = "<group>"; };
+		3893B5A92F5299934471CB70 /* OpalLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalLogStore.swift; sourceTree = "<group>"; };
+		DADC3707C841FC450ECD0339 /* BinaryCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryCodec.swift; sourceTree = "<group>"; };
+		D754D9203D6A9E6828F289E9 /* OpalCastConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastConstants.swift; sourceTree = "<group>"; };
+		77DC6B5AE9A9A1785B2FC9D4 /* OpalCastFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastFrame.swift; sourceTree = "<group>"; };
+		4A2A9D97A95F4F382F002311 /* OpalCastSession+DesktopEnd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSession+DesktopEnd.swift; sourceTree = "<group>"; };
+		992D8248ED3EC72B311B1507 /* OpalCastSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSession.swift; sourceTree = "<group>"; };
+		7E46E57AB754CD8949472682 /* OpalCastSessionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastSessionPolicy.swift; sourceTree = "<group>"; };
+		E0EF7EAEE3A21C2863614FF8 /* OpalCastTLSConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastTLSConfiguration.swift; sourceTree = "<group>"; };
+		83EA590597DE8524BA951DF7 /* OpalCastUdpMediaReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalCastUdpMediaReceiver.swift; sourceTree = "<group>"; };
+		D4AE1B254B0A5CD8BD7C0892 /* OpalUdpVideoGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalUdpVideoGate.swift; sourceTree = "<group>"; };
+		C9C6C98B3E0EA0A91D3ADCC3 /* CameraPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPayloads.swift; sourceTree = "<group>"; };
+		27E6D816568BD5B44F90FF2E /* CompanionPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionPayloads.swift; sourceTree = "<group>"; };
+		47236DC5099E248138402F2E /* FileAndApkPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileAndApkPayloads.swift; sourceTree = "<group>"; };
+		3AD65D0DCE7BA472FAA52E40 /* InputAndTransferPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputAndTransferPayloads.swift; sourceTree = "<group>"; };
+		42374CD3FB414EC3633CF4FD /* MediaPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPayloads.swift; sourceTree = "<group>"; };
+		5E7AD71EA8176EBAB9213F20 /* MicPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicPayloads.swift; sourceTree = "<group>"; };
+		F67A1D7937880CA12A0C47E5 /* NotificationAndMediaPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationAndMediaPayloads.swift; sourceTree = "<group>"; };
+		420549C17B2A0AAED4849A3B /* SessionPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPayloads.swift; sourceTree = "<group>"; };
+		CE5F2B2A9CFBE331F346140E /* WindowPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPayloads.swift; sourceTree = "<group>"; };
+		5A2BC4DA1DD26F290A6AC26F /* ReedSolomonFec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReedSolomonFec.swift; sourceTree = "<group>"; };
+		EA9D6C68FC6FC8CF65FF7653 /* ReversePairingChallenge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversePairingChallenge.swift; sourceTree = "<group>"; };
+		E505B1CCA169FC2383BC6643 /* AnnexBParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnexBParser.swift; sourceTree = "<group>"; };
+		ADD9EB0F87FAA9CD397F946E /* Av1Obu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Av1Obu.swift; sourceTree = "<group>"; };
+		8CEB7D99F122C93287ADAA0E /* VideoDisplayRenderer+Snapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDisplayRenderer+Snapshots.swift; sourceTree = "<group>"; };
+		B05AAEFBDAF1BADF802819F9 /* VideoDisplayRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDisplayRenderer.swift; sourceTree = "<group>"; };
+		B130B86855A0BB4EB235B7DF /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		841B286F224BC94015810AAD /* CastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastView.swift; sourceTree = "<group>"; };
+		8012D604E67516CA57378814 /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
+		BB677DF519087E15E182A445 /* OpalDeskIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpalDeskIOSApp.swift; sourceTree = "<group>"; };
+		A199C31C9BDF69F325E4C230 /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		35A962CCBCCB94F9B3005DC1 /* TouchSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchSurfaceView.swift; sourceTree = "<group>"; };
+		E2D080AA45C774ECFF6142B3 /* VideoHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoHostView.swift; sourceTree = "<group>"; };
+		427F4039213B220A48BB6A58 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2852D7B950AD895C6839BF8 /* OpalDeskIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpalDeskIOS.entitlements; sourceTree = "<group>"; };
+		0A07C3EA4B8F4044FE36E0DE /* OpalDeskIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpalDeskIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F8D7A1E158577E604F78FB3 /* AudioOutputRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioOutputRoute.swift; sourceTree = "<group>"; };
+		452D5F71163DA09BC2A296B8 /* AudioPlaybackDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackDiagnostics.swift; sourceTree = "<group>"; };
+		736CC5490F4EBA9446065E46 /* AudioSpecificConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSpecificConfig.swift; sourceTree = "<group>"; };
+		F9BD916EAB66B52DC8D61B58 /* AudioStreamPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioStreamPlayer.swift; sourceTree = "<group>"; };
+		80F6D173C628E609A23A3E02 /* HIDKeyMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HIDKeyMapper.swift; sourceTree = "<group>"; };
+		BA2A0C330FA03570B2A95F6C /* HardwareKeyboardBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareKeyboardBridge.swift; sourceTree = "<group>"; };
+		/* End PBXFileReference section */
+		/* Begin PBXFrameworksBuildPhase section */
+		EB9FF57DFF334537B856415C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		/* End PBXFrameworksBuildPhase section */
+		/* Begin PBXGroup section */
+		F9D89275403A87E0E2E53216 = {
+			isa = PBXGroup;
+			children = (
+				18BB3D71589104B21BAD3204 /* App */,
+				8E1C229F5ED7A01A1D0BF843 /* Sources */,
+				4886CA2532B47C5082273830 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		18BB3D71589104B21BAD3204 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				427F4039213B220A48BB6A58 /* Info.plist */,
+				A2852D7B950AD895C6839BF8 /* OpalDeskIOS.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8E1C229F5ED7A01A1D0BF843 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				9F13CC08867249339504DB25 /* OpalDeskCore */,
+				E849C9C06ED8EC691AE48ECD /* OpalDeskIOSApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9F13CC08867249339504DB25 /* OpalDeskCore */ = {
+			isa = PBXGroup;
+			children = (
+				9FD5037AC41C37983B42B8A1 /* CoreCompat.swift */,
+				09365F07C953DF711DC91C6B /* Discovery */,
+				9D3988002138B27867BD0B78 /* Logging */,
+				E41C049122C820FBEEA2D346 /* Protocol */,
+				0EDCF9E0A3C49C3C7D7E97E1 /* Video */,
+				FD32FBD88926030DC2B6D246 /* Audio */,
+				E7863D2EC432AD3090CC6388 /* Input */,
+			);
+			path = OpalDeskCore;
+			sourceTree = "<group>";
+		};
+		09365F07C953DF711DC91C6B /* Discovery */ = {
+			isa = PBXGroup;
+			children = (
+				EEAC7571CC1CF53EB2482A83 /* BonjourBrowser.swift */,
+				0EB98F3CACD2ACF07AF5FB25 /* TrustStore.swift */,
+			);
+			path = Discovery;
+			sourceTree = "<group>";
+		};
+		9D3988002138B27867BD0B78 /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				B794BC65DE757A4FCE4D9C75 /* OpalDeskLog.swift */,
+				3893B5A92F5299934471CB70 /* OpalLogStore.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		E41C049122C820FBEEA2D346 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				DADC3707C841FC450ECD0339 /* BinaryCodec.swift */,
+				D754D9203D6A9E6828F289E9 /* OpalCastConstants.swift */,
+				77DC6B5AE9A9A1785B2FC9D4 /* OpalCastFrame.swift */,
+				4A2A9D97A95F4F382F002311 /* OpalCastSession+DesktopEnd.swift */,
+				992D8248ED3EC72B311B1507 /* OpalCastSession.swift */,
+				7E46E57AB754CD8949472682 /* OpalCastSessionPolicy.swift */,
+				E0EF7EAEE3A21C2863614FF8 /* OpalCastTLSConfiguration.swift */,
+				83EA590597DE8524BA951DF7 /* OpalCastUdpMediaReceiver.swift */,
+				D4AE1B254B0A5CD8BD7C0892 /* OpalUdpVideoGate.swift */,
+				5A2BC4DA1DD26F290A6AC26F /* ReedSolomonFec.swift */,
+				EA9D6C68FC6FC8CF65FF7653 /* ReversePairingChallenge.swift */,
+				C2CFD5C18A825E2631FC698D /* Payloads */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		C2CFD5C18A825E2631FC698D /* Payloads */ = {
+			isa = PBXGroup;
+			children = (
+				C9C6C98B3E0EA0A91D3ADCC3 /* CameraPayloads.swift */,
+				27E6D816568BD5B44F90FF2E /* CompanionPayloads.swift */,
+				47236DC5099E248138402F2E /* FileAndApkPayloads.swift */,
+				3AD65D0DCE7BA472FAA52E40 /* InputAndTransferPayloads.swift */,
+				42374CD3FB414EC3633CF4FD /* MediaPayloads.swift */,
+				5E7AD71EA8176EBAB9213F20 /* MicPayloads.swift */,
+				F67A1D7937880CA12A0C47E5 /* NotificationAndMediaPayloads.swift */,
+				420549C17B2A0AAED4849A3B /* SessionPayloads.swift */,
+				CE5F2B2A9CFBE331F346140E /* WindowPayloads.swift */,
+			);
+			path = Payloads;
+			sourceTree = "<group>";
+		};
+		0EDCF9E0A3C49C3C7D7E97E1 /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				E505B1CCA169FC2383BC6643 /* AnnexBParser.swift */,
+				ADD9EB0F87FAA9CD397F946E /* Av1Obu.swift */,
+				8CEB7D99F122C93287ADAA0E /* VideoDisplayRenderer+Snapshots.swift */,
+				B05AAEFBDAF1BADF802819F9 /* VideoDisplayRenderer.swift */,
+			);
+			path = Video;
+			sourceTree = "<group>";
+		};
+		E849C9C06ED8EC691AE48ECD /* OpalDeskIOSApp */ = {
+			isa = PBXGroup;
+			children = (
+				B130B86855A0BB4EB235B7DF /* AppState.swift */,
+				841B286F224BC94015810AAD /* CastView.swift */,
+				8012D604E67516CA57378814 /* DeviceListView.swift */,
+				BB677DF519087E15E182A445 /* OpalDeskIOSApp.swift */,
+				A199C31C9BDF69F325E4C230 /* SessionController.swift */,
+				35A962CCBCCB94F9B3005DC1 /* TouchSurfaceView.swift */,
+				E2D080AA45C774ECFF6142B3 /* VideoHostView.swift */,
+				BA2A0C330FA03570B2A95F6C /* HardwareKeyboardBridge.swift */,
+			);
+			path = OpalDeskIOSApp;
+			sourceTree = "<group>";
+		};
+		4886CA2532B47C5082273830 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0A07C3EA4B8F4044FE36E0DE /* OpalDeskIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD32FBD88926030DC2B6D246 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				0F8D7A1E158577E604F78FB3 /* AudioOutputRoute.swift */,
+				452D5F71163DA09BC2A296B8 /* AudioPlaybackDiagnostics.swift */,
+				736CC5490F4EBA9446065E46 /* AudioSpecificConfig.swift */,
+				F9BD916EAB66B52DC8D61B58 /* AudioStreamPlayer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		E7863D2EC432AD3090CC6388 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				80F6D173C628E609A23A3E02 /* HIDKeyMapper.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		/* End PBXGroup section */
+		/* Begin PBXNativeTarget section */
+		83EF8AB7BF29A84FEBB12377 /* OpalDeskIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B47C176B7F79C9FD5C0AA441 /* Build configuration list for PBXNativeTarget "OpalDeskIOS" */;
+			buildPhases = (
+				DFC01EAC616B53DBA7E1346E /* Sources */,
+				EB9FF57DFF334537B856415C /* Frameworks */,
+				EDEAF85C7FD72FAE39E9B24A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpalDeskIOS;
+			productName = OpalDeskIOS;
+			productReference = 0A07C3EA4B8F4044FE36E0DE /* OpalDeskIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		/* End PBXNativeTarget section */
+		/* Begin PBXProject section */
+		5ACC126FF7F63E969EF8652B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					83EF8AB7BF29A84FEBB12377 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 10087D3F45680C722F6132AC /* Build configuration list for PBXProject "OpalDeskIOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = F9D89275403A87E0E2E53216;
+			productRefGroup = 4886CA2532B47C5082273830 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				83EF8AB7BF29A84FEBB12377 /* OpalDeskIOS */,
+			);
+		};
+		/* End PBXProject section */
+		/* Begin PBXResourcesBuildPhase section */
+		EDEAF85C7FD72FAE39E9B24A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		/* End PBXResourcesBuildPhase section */
+		/* Begin PBXSourcesBuildPhase section */
+		DFC01EAC616B53DBA7E1346E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				437708DA0441E07140D88CDD /* CoreCompat.swift in Sources */,
+				9052543A4CB239D8E354E85B /* BonjourBrowser.swift in Sources */,
+				3953D321A5D266A8E8E2EFCE /* TrustStore.swift in Sources */,
+				3A7056FFFF2AF4CA207350CC /* OpalDeskLog.swift in Sources */,
+				D0624965F26619DFE85CDEC4 /* OpalLogStore.swift in Sources */,
+				13F8930A4B8BA8FA79A1B981 /* BinaryCodec.swift in Sources */,
+				7D5397A6DFF0E3E66E2CEE12 /* OpalCastConstants.swift in Sources */,
+				7D1698A6B48A3456404D978E /* OpalCastFrame.swift in Sources */,
+				99ADDE679842A10651EC3F66 /* OpalCastSession+DesktopEnd.swift in Sources */,
+				80C2BE67AEBC094458B6A9B1 /* OpalCastSession.swift in Sources */,
+				0173E7E0CC40F96DD2463451 /* OpalCastSessionPolicy.swift in Sources */,
+				E7B76E97E3CE8961BE7CB473 /* OpalCastTLSConfiguration.swift in Sources */,
+				5536ECCC101F9DB716B872E6 /* OpalCastUdpMediaReceiver.swift in Sources */,
+				4FB8DF6586323576CB82E221 /* OpalUdpVideoGate.swift in Sources */,
+				843E1B0CFC65D519F151BB57 /* CameraPayloads.swift in Sources */,
+				B5E6F0DD915E260DB4374C85 /* CompanionPayloads.swift in Sources */,
+				1A25178ED6D7F75C40A25A39 /* FileAndApkPayloads.swift in Sources */,
+				65579DA9A6B8762E440F5BB6 /* InputAndTransferPayloads.swift in Sources */,
+				C15E53D3457DE0B9031F2405 /* MediaPayloads.swift in Sources */,
+				28398CF8746A54A07BBCBD4D /* MicPayloads.swift in Sources */,
+				1820D3DA3EB4825C7AE771FF /* NotificationAndMediaPayloads.swift in Sources */,
+				295FF7743061F6636A9E97C7 /* SessionPayloads.swift in Sources */,
+				4B1DCC5E2683428522408ECC /* WindowPayloads.swift in Sources */,
+				20FE7AD381F1FBE0F6BB22C0 /* ReedSolomonFec.swift in Sources */,
+				3F9F99E890AFB3EF8C671A96 /* ReversePairingChallenge.swift in Sources */,
+				2633730500645AAF4D8A9974 /* AnnexBParser.swift in Sources */,
+				4ECEE7D9FC7832BC692E31C3 /* Av1Obu.swift in Sources */,
+				1D27573F9B56C9237411CDD0 /* VideoDisplayRenderer+Snapshots.swift in Sources */,
+				69A612BFA3E5159A283D19D4 /* VideoDisplayRenderer.swift in Sources */,
+				055369C71CD90990A05F0E95 /* AppState.swift in Sources */,
+				60CF2D09C00460BE0BB75515 /* CastView.swift in Sources */,
+				BA0FC0EEE7C668B679490ECA /* DeviceListView.swift in Sources */,
+				DCDD1927A82CEC371DA134DF /* OpalDeskIOSApp.swift in Sources */,
+				0C14AE070FE642483B365FF0 /* SessionController.swift in Sources */,
+				9CB7280F0B6AA6506283AD3B /* TouchSurfaceView.swift in Sources */,
+				4E9F7763ADFC8F07B03D4A62 /* VideoHostView.swift in Sources */,
+				F6E023C96E9240AFA9E84291 /* AudioOutputRoute.swift in Sources */,
+				C97526C82A13FE7FA3FD9072 /* AudioPlaybackDiagnostics.swift in Sources */,
+				08BAE6CA0D8EA660904EC573 /* AudioSpecificConfig.swift in Sources */,
+				C9AAD6B4586CC9317C16E5E6 /* AudioStreamPlayer.swift in Sources */,
+				DF12EAC44D6CABC5827D0785 /* HIDKeyMapper.swift in Sources */,
+				628E869F7D833E2CE364A6B0 /* HardwareKeyboardBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		/* End PBXSourcesBuildPhase section */
+		/* Begin XCBuildConfiguration section */
+		95AECBD513AA7D13BFEF63CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = ("-lz",);
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		61C46F9B52590075DE0BE491 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = ("-lz",);
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		F3253A610AD81E8DFEA3635C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = App/OpalDeskIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.lengsukq.opaldesk.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		1895F0FBB7CE173254D443E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = App/OpalDeskIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.lengsukq.opaldesk.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		/* End XCBuildConfiguration section */
+		/* Begin XCConfigurationList section */
+		10087D3F45680C722F6132AC /* Build configuration list for PBXProject "OpalDeskIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95AECBD513AA7D13BFEF63CC /* Debug */,
+				61C46F9B52590075DE0BE491 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B47C176B7F79C9FD5C0AA441 /* Build configuration list for PBXNativeTarget "OpalDeskIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3253A610AD81E8DFEA3635C /* Debug */,
+				1895F0FBB7CE173254D443E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		/* End XCConfigurationList section */
+	};
+	rootObject = 5ACC126FF7F63E969EF8652B /* Project object */;
+}
