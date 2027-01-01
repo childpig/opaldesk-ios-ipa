@@ -63,7 +63,8 @@ struct CastView: View {
                     controller: controller,
                     remoteWidth: controller.remoteWidth,
                     remoteHeight: controller.remoteHeight,
-                    cursorPosition: $cursorPosition
+                    cursorPosition: $cursorPosition,
+                    onInteraction: { idleClock.touch() }
                 )
                 .ignoresSafeArea()
 
@@ -100,11 +101,6 @@ struct CastView: View {
                 }
             }
         }
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in idleClock.touch() }
-                .onEnded { _ in idleClock.touch() }
-        )
         .sheet(isPresented: $showTextInput) {
             textInputSheet
         }
@@ -170,6 +166,7 @@ struct CastView: View {
     private var expandedFloatingBar: some View {
         HStack(spacing: 2) {
             Button {
+                idleClock.touch()
                 showToolbar = true
             } label: {
                 Image(systemName: "eye")
@@ -179,6 +176,33 @@ struct CastView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("显示工具栏")
+
+            Divider()
+                .frame(height: 16)
+
+            Button {
+                idleClock.touch()
+                controller.sendSystemAction(.home)
+            } label: {
+                Image(systemName: "house")
+                    .font(.system(size: 16))
+                    .frame(width: 38, height: 34)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("返回桌面")
+
+            Button {
+                idleClock.touch()
+                controller.sendSystemAction(.back)
+            } label: {
+                Image(systemName: "arrow.left")
+                    .font(.system(size: 16))
+                    .frame(width: 38, height: 34)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("后退")
 
             Divider()
                 .frame(height: 16)
@@ -222,12 +246,12 @@ struct CastView: View {
     }
 
     private func resolvedBarPosition(size: CGSize, insets: EdgeInsets) -> CGPoint {
-        let fallback = CGPoint(x: size.width - 64, y: insets.top + 46)
+        let fallback = CGPoint(x: size.width - 100, y: insets.top + 46)
         return clampedBarPosition(barPosition ?? fallback, size: size, insets: insets)
     }
 
     private func clampedBarPosition(_ point: CGPoint, size: CGSize, insets: EdgeInsets) -> CGPoint {
-        let halfWidth: CGFloat = 54
+        let halfWidth: CGFloat = barCollapsed ? 20 : 88
         let halfHeight: CGFloat = 20
         let minX = halfWidth + 10
         let maxX = max(minX, size.width - halfWidth - 10)
